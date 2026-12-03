@@ -1,0 +1,149 @@
+---
+import { admissionsEmail, phone, phoneHref, referralContactName, referralEmail } from "@/data/site";
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  defaultTopic?: "admissions" | "insurance" | "referral" | "general";
+}
+
+const {
+  heading = "Request a callback",
+  intro = "Leave your name and the best way to reach you. A team member will call you back.",
+  defaultTopic = "admissions"
+} = Astro.props;
+
+const headingId = `callback-heading-${defaultTopic}`;
+---
+
+<section class="callback" aria-labelledby={headingId}>
+  <div class="callback-copy">
+    <p class="eyebrow">Callback request</p>
+    <h2 id={headingId}>{heading}</h2>
+    <p>{intro}</p>
+    <p class="phi-warning">
+      <strong>Do not include health information.</strong> Use this form only for your name and how to reach you. Do not
+      add diagnoses, medications, symptoms, or other health details. Clinical information should be shared by phone with
+      intake.
+    </p>
+    <a class="callback-phone" href={phoneHref}>{phone}</a>
+    <p>Calling is the fastest way to reach intake, 24 hours a day.</p>
+    <p class="callback-emails">
+      Admissions: <a href={`mailto:${admissionsEmail}`}>{admissionsEmail}</a><br />
+      Provider referrals: {referralContactName}, <a href={`mailto:${referralEmail}`}>{referralEmail}</a>
+    </p>
+  </div>
+
+  <form
+    class="callback-form"
+    data-callback-form
+    data-admissions-email={admissionsEmail}
+    data-referral-email={referralEmail}
+  >
+    <div class="form-result" data-callback-result hidden>
+      <h3 tabindex="-1">Finish sending your callback request</h3>
+      <p>
+        Your email app should open with a message that contains only the contact details you entered. Nothing is stored
+        on this website. If the email app did not open, use the button below or call intake.
+      </p>
+      <a class="button primary" data-callback-open href={`mailto:${admissionsEmail}`}>Open email</a>
+    </div>
+
+    <div class="form-grid">
+      <label>
+        <span>Your name</span>
+        <input name="name" type="text" autocomplete="name" maxlength="80" required />
+      </label>
+      <label>
+        <span>Phone</span>
+        <input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" required />
+      </label>
+      <label>
+        <span>Email <span class="optional">(optional)</span></span>
+        <input name="email" type="email" autocomplete="email" maxlength="120" spellcheck="false" />
+      </label>
+      <label>
+        <span>Best time to call</span>
+        <select name="time">
+          <option>Anytime</option>
+          <option>Morning</option>
+          <option>Afternoon</option>
+          <option>Evening</option>
+        </select>
+      </label>
+      <label class="span-2">
+        <span>What should we call you about?</span>
+        <select name="topic" required>
+          <option value="admissions" selected={defaultTopic === "admissions"}>Admissions callback</option>
+          <option value="insurance" selected={defaultTopic === "insurance"}>Insurance question</option>
+          <option value="referral" selected={defaultTopic === "referral"}>Provider referral</option>
+          <option value="general" selected={defaultTopic === "general"}>General question</option>
+        </select>
+      </label>
+      <label class="span-2">
+        <span>
+          Organization, if you are calling for a clinic, hospital, or agency <span class="optional">(optional)</span>
+        </span>
+        <input name="organization" type="text" autocomplete="organization" maxlength="120" />
+      </label>
+      <label class="check span-2">
+        <input name="ack" type="checkbox" required />
+        <span>I understand this request is for a callback only and does not include health information.</span>
+      </label>
+    </div>
+    <div class="form-actions">
+      <button class="button primary" type="submit">Request a callback</button>
+      <a class="button secondary" href={phoneHref}>Call {phone}</a>
+    </div>
+    <p class="form-note">
+      If this is an emergency, call 911. If you or someone near you is in crisis, call or text 988. H.O.P.E.S.S. is not
+      an emergency service.
+    </p>
+  </form>
+</section>
+
+<script>
+  const topicLabels: Record<string, string> = {
+    admissions: "Admissions callback",
+    insurance: "Insurance question",
+    referral: "Provider referral",
+    general: "General question"
+  };
+
+  const clean = (value: FormDataEntryValue | null) => String(value ?? "").replace(/[\r\n]+/g, " ").trim();
+
+  document.querySelectorAll("form[data-callback-form]").forEach((node) => {
+    if (!(node instanceof HTMLFormElement)) return;
+    const form = node;
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+
+      const data = new FormData(form);
+      const topicKey = clean(data.get("topic"));
+      const topic = topicLabels[topicKey] ?? "Callback request";
+      const lines = [
+        "Callback request from the H.O.P.E.S.S. website.",
+        "No health information is included in this message.",
+        "",
+        `Name: ${clean(data.get("name"))}`,
+        `Phone: ${clean(data.get("phone"))}`,
+        `Email: ${clean(data.get("email")) || "(not provided)"}`,
+        `Organization: ${clean(data.get("organization")) || "(not provided)"}`,
+        `Request: ${topic}`,
+        `Best time to call: ${clean(data.get("time")) || "Anytime"}`
+      ];
+      const to = topicKey === "referral" ? form.dataset.referralEmail : form.dataset.admissionsEmail;
+      const href = `mailto:${to}?subject=${encodeURIComponent(`Callback request: ${topic}`)}&body=${encodeURIComponent(lines.join("\n"))}`;
+      const result = form.querySelector("[data-callback-result]");
+      const open = form.querySelector("[data-callback-open]");
+      if (open instanceof HTMLAnchorElement) open.href = href;
+      if (result instanceof HTMLElement) {
+        result.hidden = false;
+        const heading = result.querySelector("h3");
+        if (heading instanceof HTMLElement) heading.focus();
+      }
+      window.location.href = href;
+    });
+  });
+</script>

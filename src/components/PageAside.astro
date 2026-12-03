@@ -1,0 +1,28 @@
+---
+import { cityLine, insuranceShort, phone, phoneHref, streetLine } from "@/data/site";
+---
+
+<aside class="page-aside" aria-label="Contact and coverage">
+  <section class="aside-card aside-call">
+    <p class="eyebrow">24/7 intake</p>
+    <a class="aside-phone" href={phoneHref}>{phone}</a>
+    <a class="button primary" href={phoneHref}>Call intake</a>
+  </section>
+  <section class="aside-card">
+    <h2>Coverage</h2>
+    <p>{insuranceShort}</p>
+    <a href="/insurance/">Insurance details</a>
+  </section>
+  <section class="aside-card">
+    <h2>Visit</h2>
+    <p>{streetLine}<br />{cityLine}</p>
+    <a href="/contact/">Map and contact</a>
+  </section>
+  <section class="aside-card aside-crisis">
+    <h2>In a crisis</h2>
+    <p>
+      Call or text <a href="tel:988">988</a>. For emergencies, call <a href="tel:911">911</a>. H.O.P.E.S.S. is not an
+      emergency service.
+    </p>
+  </section>
+</aside>

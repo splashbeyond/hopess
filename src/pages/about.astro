@@ -5,12 +5,14 @@ import TeamSection from "@/components/TeamSection.astro";
 
 <ContentPage
   title="About H.O.P.E.S.S. | Phoenix Addiction Treatment"
-  description="About H.O.P.E.S.S., Homes of Personal Enrichment & Sobriety Services, in Phoenix, Arizona."
+  description="About H.O.P.E.S.S., Homes of Personal Enrichment & Sobriety Services, a behavioral health residential facility in Phoenix, Arizona."
   eyebrow="About H.O.P.E.S.S."
   heading="Homes of Personal Enrichment & Sobriety Services."
   intro="H.O.P.E.S.S. creates a supportive atmosphere for people struggling with life challenges, addiction, and mental health concerns. The team works with each person, their family, and their supports to build on strengths and restore hope."
+  secondaryCta={{ href: "/treatment-programs/", label: "Treatment programs" }}
   sections={[
     {
+      id: "mission",
       title: "Our mission",
       body: "H.O.P.E.S.S. gives people struggling with addiction and mental health concerns hope for a better life. We teach a new way to live, to thrive, and to hope. Our hope is that everyone who passes through our home learns to accept themselves, thrive in society again, and find a power greater than themselves to support their journey."
     },
@@ -32,15 +34,22 @@ import TeamSection from "@/components/TeamSection.astro";
     },
     {
       title: "Inclusive care",
-      body: "H.O.P.E.S.S. treats adults ages 18 and older across races, religions, nationalities, sexual identities, and gender identities. The current program identifies as an LGBTQ ally and references Safe Zone training."
+      body: "H.O.P.E.S.S. treats adults ages 18 and older across races, religions, nationalities, sexual identities, and gender identities. The current program identifies as an LGBTQ ally and references Safe Zone training.",
+      links: [{ href: "/nondiscrimination/", label: "Nondiscrimination" }, { href: "/who-we-treat/", label: "Who we treat" }]
     },
     {
       title: "Join us",
-      body: "We welcome bachelor's and master's interns and volunteers, Visit our interns and volunteers page to learn more."
+      body: "We welcome bachelor's and master's interns and volunteers. Visit the interns and volunteers page to learn more.",
+      links: [{ href: "/interns-and-volunteers/", label: "Interns and volunteers" }]
     },
     {
       title: "Phoenix care setting",
-      body: "Our Indianola location at 40 E. Indianola Ave in central Phoenix provides a setting for treatment, partner meetings, and reentry support. Office and intake are available by phone 24/7."
+      body: "Our Indianola location at 40 E. Indianola Ave, Suite 100, in central Phoenix provides a setting for treatment, partner meetings, and reentry support. Office and intake are available by phone 24/7.",
+      links: [{ href: "/contact/", label: "Map and contact" }]
+    },
+    {
+      title: "Organization",
+      body: "H.O.P.E.S.S. is operated by BBC Scottsdale LLC, doing business as HOPESS. National Provider Identifier (NPI): 1437842630. The program is located at 40 E. Indianola Ave, Suite 100, Phoenix, AZ 85012."
     }
   ]}
 >

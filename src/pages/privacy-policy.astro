@@ -4,15 +4,29 @@ import ContentPage from "@/layouts/ContentPage.astro";
 
 <ContentPage
   title="Privacy Policy | H.O.P.E.S.S."
-  description="Privacy information for the H.O.P.E.S.S. website."
+  description="Privacy information for the H.O.P.E.S.S. website, including how the callback form handles contact details."
   eyebrow="Privacy Policy"
   heading="Website privacy information."
-  intro="This website does not collect online callback requests. Detailed clinical conversations should happen by phone with intake or through approved treatment systems."
+  intro="The callback form does not store information on this website. Detailed clinical conversations should happen by phone with intake."
   showForm={false}
+  secondaryCta={{ href: "/contact/", label: "Contact" }}
   sections={[
-    { title: "Website contact options", body: "Contact intake by phone to discuss treatment or arrange next steps. This website does not have an online intake submission form." },
-    { title: "Call for privacy", body: "Calling intake is the fastest and most private route for discussing treatment needs, coverage questions, and next steps." },
-    { title: "Treatment information", body: "Health and substance use treatment information may be protected by HIPAA, 42 CFR Part 2, and related privacy requirements." },
-    { title: "Contact", body: "Call (480) 660-5775 with privacy questions or to speak with intake directly." }
+    {
+      title: "What the callback form sends",
+      body: "Submitting the form opens your email application with your name, phone number, email address if you provided one, organization if you provided one, the kind of callback you requested, and the best time to call. Do not include health information, diagnoses, medications, member IDs, or other clinical details in any field. The website does not keep a copy of the request."
+    },
+    {
+      title: "Call for a private conversation",
+      body: "Calling intake is the most direct way to discuss treatment needs, coverage questions, and next steps. Share personal and clinical details by phone with the intake team."
+    },
+    {
+      title: "Treatment information",
+      body: "Health and substance use treatment information may be protected by HIPAA, 42 CFR Part 2, and related privacy requirements."
+    },
+    {
+      title: "Contact",
+      body: "Call (480) 660-5775 with privacy questions or to speak with intake directly. Admissions email: admissions@hopess.com.",
+      links: [{ href: "/hipaa-notice/", label: "HIPAA notice" }]
+    }
   ]}
 />

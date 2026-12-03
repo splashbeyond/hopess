@@ -1,7 +1,20 @@
 ---
 import "../styles/global.css";
-import "../styles/refresh.css";
-import { address, admissionsEmail, phone, phoneHref, programs, social } from "@/data/site";
+import {
+  admissionsEmail,
+  cityLine,
+  dba,
+  fullName,
+  legalName,
+  npi,
+  organizationSchema,
+  phone,
+  phoneHref,
+  programs,
+  siteName,
+  social,
+  streetLine
+} from "@/data/site";
 
 interface Props {
   title: string;
@@ -11,69 +24,216 @@ interface Props {
 }
 
 const { title, description, canonical = Astro.url.pathname, noindex = false } = Astro.props;
-const canonicalUrl = new URL(canonical, Astro.site ?? Astro.url.origin).toString();
+const origin = Astro.site ?? Astro.url.origin;
+const canonicalUrl = new URL(canonical, origin).toString();
+const image = new URL("/indianola-facility.jpg", origin).toString();
+const schema = organizationSchema();
+const year = new Date().getFullYear();
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+const isCurrent = (href: string) => path === href.replace(/\/$/, "");
+const onPrograms = path === "/treatment-programs" || programs.some((program) => isCurrent(program.href));
+const onAdmissions = ["/admissions/", "/admission-criteria/", "/who-we-treat/", "/insurance/", "/resources/"].some(
+  (href) => isCurrent(href)
+);
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#09345C" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0c3558" />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="H.O.P.E.S.S." />
-    <meta property="og:image" content={new URL("/indianola-facility.jpg", Astro.site ?? Astro.url.origin).toString()} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content="The H.O.P.E.S.S. facility at 40 E. Indianola Avenue in Phoenix" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="utility-bar"><div><div class="utility-links"><a href={phoneHref}>24/7 Intake · {phone}</a><a href={social.facebook} target="_blank" rel="noopener noreferrer" aria-label="H.O.P.E.S.S. on Facebook (opens in a new tab)">Facebook <span aria-hidden="true">↗</span></a><a href={social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="H.O.P.E.S.S. on LinkedIn (opens in a new tab)">LinkedIn <span aria-hidden="true">↗</span></a></div></div></div>
-    <header class="site-header">
-      <nav class="nav-shell" aria-label="Primary navigation">
-        <a class="brand-mark" href="/" aria-label="H.O.P.E.S.S. home"><img src="/hopess-logo.svg" alt="H.O.P.E.S.S." width="180" height="74" /></a>
-        <div class="desktop-navigation">
-          <details class="nav-group"><summary>Who we are</summary><div class="nav-dropdown"><a href="/about/">About H.O.P.E.S.S.</a><a href="/about/#team">Meet our team</a><a href="/#approach">Our approach</a><a href="/#facility">Our facility</a><a href="/#intake">Contact &amp; location</a></div></details>
-          <details class="nav-group"><summary>What we do</summary><div class="nav-dropdown"><a href="/treatment-programs/">All treatment programs</a>{programs.map(program => <a href={program.href}>{program.title}{program.badge === 'Coming Soon' ? ' · Coming soon' : ''}</a>)}</div></details>
-          <details class="nav-group"><summary>Getting started</summary><div class="nav-dropdown"><a href="/admissions/">Admissions</a><a href="/admission-criteria/">Admission criteria</a><a href="/who-we-treat/">Who we treat</a><a href="/insurance/">Insurance &amp; payment</a><a href="/resources/">Resources</a></div></details>
-          <a href="/provider-referrals/">For providers</a><a href="/contact/">Contact</a>
-        </div>
-        <div class="header-actions"><a class="button admit-button header-call" href="/admissions/">Admit patient</a><a class="button primary header-call" href={phoneHref}>Get help now <span aria-hidden="true">↗</span></a></div>
-        <details class="mobile-navigation"><summary>Menu</summary><div><a href="/about/">Who we are</a><a href="/treatment-programs/">Treatment programs</a>{programs.map(program => <a class="mobile-sub-link" href={program.href}>{program.title}</a>)}<a href="/admissions/">Admissions</a><a href="/admission-criteria/">Admission criteria</a><a href="/who-we-treat/">Who we treat</a><a href="/insurance/">Insurance &amp; payment</a><a href="/resources/">Resources</a><a href="/provider-referrals/">For providers</a><a href="/interns-and-volunteers/">Interns &amp; volunteers</a><a href="/#facility">Our facility</a><a href="/contact/">Contact &amp; location</a><a href="/admissions/">Admit a patient</a><a href={phoneHref}>Call {phone}</a></div></details>
-      </nav>
-    </header>
+    <div class="site-top">
+      <div class="utility-bar">
+        <p>
+          <span>In crisis or danger? Call or text <a href="tel:988">988</a> or call <a href="tel:911">911</a>.</span>
+          <span class="utility-note">H.O.P.E.S.S. is not an emergency service.</span>
+        </p>
+        <a class="utility-phone" href={phoneHref}>24/7 intake · {phone}</a>
+      </div>
+      <header class="site-header">
+        <nav class="nav-shell" aria-label="Primary">
+          <a class="brand-mark" href="/">
+            <img src="/hopess-logo.svg" alt="" width="598" height="246" />
+            <span class="sr-only">{siteName} home</span>
+          </a>
+          <div class="desktop-navigation">
+            <a href="/about/" aria-current={isCurrent("/about/") ? "page" : undefined}>About</a>
+            <details class="nav-group">
+              <summary class={onPrograms ? "is-current" : undefined}>Programs</summary>
+              <div class="nav-dropdown">
+                <a href="/treatment-programs/" aria-current={isCurrent("/treatment-programs/") ? "page" : undefined}
+                  >All treatment programs</a
+                >
+                {
+                  programs.map((program) => (
+                    <a href={program.href} aria-current={isCurrent(program.href) ? "page" : undefined}>
+                      {program.title}
+                      {program.badge === "Coming Soon" ? " (coming soon)" : ""}
+                    </a>
+                  ))
+                }
+              </div>
+            </details>
+            <details class="nav-group">
+              <summary class={onAdmissions ? "is-current" : undefined}>Admissions</summary>
+              <div class="nav-dropdown">
+                <a href="/admissions/" aria-current={isCurrent("/admissions/") ? "page" : undefined}>How admissions works</a>
+                <a href="/admission-criteria/" aria-current={isCurrent("/admission-criteria/") ? "page" : undefined}
+                  >Admission criteria</a
+                >
+                <a href="/who-we-treat/" aria-current={isCurrent("/who-we-treat/") ? "page" : undefined}>Who we treat</a>
+                <a href="/insurance/" aria-current={isCurrent("/insurance/") ? "page" : undefined}>Insurance &amp; AHCCCS</a>
+                <a href="/resources/" aria-current={isCurrent("/resources/") ? "page" : undefined}>Resources</a>
+              </div>
+            </details>
+            <a href="/provider-referrals/" aria-current={isCurrent("/provider-referrals/") ? "page" : undefined}
+              >For providers</a
+            >
+            <a href="/contact/" aria-current={isCurrent("/contact/") ? "page" : undefined}>Contact</a>
+          </div>
+          <div class="header-actions">
+            <a class="button secondary header-call" href="/provider-referrals/#callback">Make a referral</a>
+            <a class="button primary header-call" href={phoneHref}>Call intake</a>
+          </div>
+          <details class="mobile-navigation">
+            <summary>Menu</summary>
+            <div>
+              <a href="/about/">About</a>
+              <a href="/treatment-programs/">Treatment programs</a>
+              {programs.map((program) => <a class="mobile-sub-link" href={program.href}>{program.title}</a>)}
+              <a href="/admissions/">Admissions</a>
+              <a href="/admission-criteria/">Admission criteria</a>
+              <a href="/who-we-treat/">Who we treat</a>
+              <a href="/insurance/">Insurance &amp; AHCCCS</a>
+              <a href="/resources/">Resources</a>
+              <a href="/provider-referrals/">For providers</a>
+              <a href="/provider-referrals/#callback">Make a referral</a>
+              <a href="/interns-and-volunteers/">Interns &amp; volunteers</a>
+              <a href="/contact/">Contact</a>
+              <a href={phoneHref}>Call {phone}</a>
+            </div>
+          </details>
+        </nav>
+      </header>
+    </div>
+
     <main id="main">
       <slot />
     </main>
+
     <footer class="site-footer">
-      <div class="footer-main"><div class="footer-brand"><img src="/hopess-logo.svg" alt="H.O.P.E.S.S." width="180" height="74" /><p>Homes of Personal Enrichment<br />&amp; Sobriety Services</p><p>{address.street}<br />{address.city}, {address.state} {address.zip}</p><a href={`mailto:${admissionsEmail}`}>{admissionsEmail}</a><a href={phoneHref}>{phone}</a></div>
-      <div><h2>Explore</h2><a href="/about/">Who we are</a><a href="/treatment-programs/">Treatment programs</a><a href="/residential-treatment-phoenix/">Residential treatment</a><a href="/intensive-outpatient-program-phoenix/">Intensive outpatient</a><a href="/who-we-treat/">Who we treat</a><a href="/interns-and-volunteers/">Interns &amp; volunteers</a></div>
-      <div><h2>Connect</h2><a href="/admissions/">Admissions</a><a href="/insurance/">Insurance &amp; payment</a><a href="/admission-criteria/">Admission criteria</a><a href="/provider-referrals/">Provider referrals</a><a href="/resources/">Resources</a><a href="/contact/">Contact us</a></div></div>
-      <p class="crisis-note">In crisis or danger? Call or text <a href="tel:988">988</a>, or call 911. H.O.P.E.S.S. is not an emergency service.</p>
-      <div class="footer-bottom"><span>© {new Date().getFullYear()} H.O.P.E.S.S.</span><div class="footer-links"><a href="/privacy-policy/">Privacy</a><a href="/hipaa-notice/">HIPAA Notice</a><a href="/accessibility/">Accessibility</a><a href="/terms/">Terms</a></div></div>
+      <div class="footer-main">
+        <div class="footer-brand">
+          <img src="/hopess-logo.svg" alt={siteName} width="598" height="246" />
+          <p>{fullName}</p>
+          <address>
+            {streetLine}<br />
+            {cityLine}
+          </address>
+          <a href={phoneHref}>{phone}</a>
+          <a href={`mailto:${admissionsEmail}`}>{admissionsEmail}</a>
+          <p>Office and intake available 24/7</p>
+        </div>
+        <div>
+          <h2>Care</h2>
+          <a href="/about/">About</a>
+          <a href="/treatment-programs/">Treatment programs</a>
+          <a href="/residential-treatment-phoenix/">Residential treatment</a>
+          <a href="/intensive-outpatient-program-phoenix/">Intensive outpatient</a>
+          <a href="/who-we-treat/">Who we treat</a>
+          <a href="/interns-and-volunteers/">Interns &amp; volunteers</a>
+        </div>
+        <div>
+          <h2>Get started</h2>
+          <a href="/admissions/">Admissions</a>
+          <a href="/admission-criteria/">Admission criteria</a>
+          <a href="/insurance/">Insurance &amp; AHCCCS</a>
+          <a href="/provider-referrals/">Provider referrals</a>
+          <a href="/provider-referrals/#callback">Request a callback</a>
+          <a href="/resources/">Resources</a>
+          <a href="/contact/">Contact</a>
+        </div>
+        <div>
+          <h2>Policies</h2>
+          <a href="/privacy-policy/">Privacy</a>
+          <a href="/nondiscrimination/">Nondiscrimination</a>
+          <a href="/hipaa-notice/">HIPAA notice</a>
+          <a href="/accessibility/">Accessibility</a>
+          <a href="/terms/">Terms</a>
+          <a href={social.facebook} target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (opens in a new tab)</span></a>
+          <a href={social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+      <p class="crisis-note">
+        In crisis or danger? Call or text <a href="tel:988">988</a>, the Suicide &amp; Crisis Lifeline, or call
+        <a href="tel:911">911</a>. H.O.P.E.S.S. is not an emergency service.
+      </p>
+      <div class="footer-bottom">
+        <p>© {year} {legalName} dba {dba}. NPI {npi}.</p>
+        <p class="footer-links">
+          <a href="/privacy-policy/">Privacy</a>
+          <a href="/nondiscrimination/">Nondiscrimination</a>
+          <a href="/hipaa-notice/">HIPAA</a>
+          <a href="/accessibility/">Accessibility</a>
+          <a href="/terms/">Terms</a>
+        </p>
+      </div>
     </footer>
-    <a class="mobile-call-bar" href={phoneHref}>Call {phone} - 24/7 Intake</a>
     <script>
-      const menus = document.querySelectorAll<HTMLDetailsElement>('.nav-group, .mobile-navigation');
-      menus.forEach(menu => menu.addEventListener('toggle', () => {
-        if (menu.open) menus.forEach(other => { if (other !== menu) other.open = false; });
-      }));
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape') menus.forEach(menu => { if (menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); } });
+      const menus = document.querySelectorAll<HTMLDetailsElement>(".nav-group, .mobile-navigation");
+      const closeOthers = (current: HTMLDetailsElement) => {
+        menus.forEach((menu) => {
+          if (menu !== current) menu.open = false;
+        });
+      };
+      menus.forEach((menu) => {
+        menu.addEventListener("toggle", () => {
+          if (menu.open) closeOthers(menu);
+        });
       });
-      document.addEventListener('click', event => {
-        menus.forEach(menu => { if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false; });
+      document.addEventListener("keydown", (event) => {
+        if (event.key !== "Escape") return;
+        menus.forEach((menu) => {
+          if (!menu.open) return;
+          menu.open = false;
+          menu.querySelector("summary")?.focus();
+        });
       });
-      document.querySelectorAll('.mobile-navigation a').forEach(link => link.addEventListener('click', () => menus.forEach(menu => { menu.open = false; })));
+      document.addEventListener("click", (event) => {
+        menus.forEach((menu) => {
+          if (event.target instanceof Node && !menu.contains(event.target)) menu.open = false;
+        });
+      });
+      document.querySelectorAll(".mobile-navigation a").forEach((link) => {
+        link.addEventListener("click", () => {
+          menus.forEach((menu) => {
+            menu.open = false;
+          });
+        });
+      });
     </script>
   </body>
 </html>

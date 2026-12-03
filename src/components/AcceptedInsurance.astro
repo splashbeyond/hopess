@@ -1,15 +1,13 @@
 ---
-import InsuranceCarousel from "@/components/InsuranceCarousel.astro";
+import PlanList from "@/components/PlanList.astro";
+import { insuranceSummary } from "@/data/site";
 
 interface Props {
   heading?: string;
   note?: string;
 }
 
-const {
-  heading = "Insurance and payment we accept.",
-  note = "Coverage and program eligibility are confirmed individually. Call intake to verify your plan."
-} = Astro.props;
+const { heading = "Insurance we accept", note = insuranceSummary } = Astro.props;
 ---
 
 <section class="accepted-insurance" id="accepted-insurance" aria-labelledby="accepted-insurance-heading">
@@ -18,5 +16,5 @@ const {
     <h2 id="accepted-insurance-heading">{heading}</h2>
     <p>{note}</p>
   </div>
-  <InsuranceCarousel />
+  <PlanList />
 </section>

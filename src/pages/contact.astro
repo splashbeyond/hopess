@@ -1,24 +1,45 @@
 ---
+import CallbackForm from "@/components/CallbackForm.astro";
+import MapEmbed from "@/components/MapEmbed.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { address, admissionsEmail, operationsEmail, phone, phoneHref, social } from "@/data/site";
+import {
+  admissionsEmail,
+  cityLine,
+  dba,
+  fullName,
+  legalName,
+  npi,
+  operationsEmail,
+  phone,
+  phoneHref,
+  referralContactName,
+  referralEmail,
+  social,
+  streetLine
+} from "@/data/site";
 ---
 
 <BaseLayout
   title="Contact H.O.P.E.S.S. | Phoenix Treatment Intake 24/7"
-  description="Call, email, or visit H.O.P.E.S.S. at 40 E. Indianola Ave in Phoenix. Office and intake are available 24 hours a day, 7 days a week."
+  description="Call, email, or visit H.O.P.E.S.S. at 40 E. Indianola Ave, Suite 100 in Phoenix. Office and intake are available 24 hours a day, 7 days a week."
 >
-  <section class="page-hero theme-hope">
+  <section class="page-hero">
     <div>
       <p class="eyebrow">Contact</p>
-      <h1>We're here. Let's talk.</h1>
+      <h1>We’re here. Let’s talk.</h1>
       <p>Office and intake are available 24 hours a day, 7 days a week. Calling is the fastest way to reach a person.</p>
       <div class="hero-actions">
         <a class="button primary" href={phoneHref}>Call {phone}</a>
-        <a class="button secondary" href={`mailto:${admissionsEmail}`}>Email admissions</a>
+        <a class="button secondary" href="#callback">Request a callback</a>
       </div>
     </div>
     <figure class="page-hero-media">
-      <img src="/indianola-facility.jpg" alt="H.O.P.E.S.S. Indianola facility at 40 E. Indianola Avenue" loading="eager" />
+      <img
+        src="/indianola-facility.jpg"
+        alt="Brick building at 40 E. Indianola Avenue in Phoenix, home of the H.O.P.E.S.S. facility"
+        width="1536"
+        height="1023"
+      />
     </figure>
   </section>
 
@@ -34,10 +55,17 @@ import { address, admissionsEmail, operationsEmail, phone, phoneHref, social } f
     <article>
       <h2>Visit us</h2>
       <address class="contact-detail">
-        <span>{address.street}</span>
-        <span>{address.city}, {address.state} {address.zip}</span>
-        <a href="https://www.google.com/maps/search/?api=1&query=40+E+Indianola+Ave+Phoenix+AZ+85012" target="_blank" rel="noopener noreferrer">Get directions<span class="sr-only"> (opens in a new tab)</span></a>
+        <span>{streetLine}</span>
+        <span>{cityLine}</span>
       </address>
+    </article>
+    <article>
+      <h2>Providers and referrals</h2>
+      <p>
+        {referralContactName} coordinates provider referrals at <a href={phoneHref}>{phone}</a>. Partnership email:
+        <a href={`mailto:${referralEmail}`}>{referralEmail}</a>.
+      </p>
+      <p><a href="/provider-referrals/">Provider referral information</a></p>
     </article>
     <article>
       <h2>Volunteers and operations</h2>
@@ -47,20 +75,35 @@ import { address, admissionsEmail, operationsEmail, phone, phoneHref, social } f
       </address>
     </article>
     <article>
-      <h2>Providers and referrals</h2>
-      <p>Parole officers, care teams, and referral partners can start a conversation with our referral contact.</p>
-      <p><a href="/provider-referrals/">Provider referral information</a></p>
-    </article>
-    <article>
-      <h2>Follow along</h2>
-      <address class="contact-detail">
-        <a href={social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
-        <a href={social.facebook} target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (opens in a new tab)</span></a>
-      </address>
+      <h2>Organization</h2>
+      <p>{legalName}, doing business as {dba}. National Provider Identifier (NPI) {npi}. {fullName}.</p>
     </article>
     <article>
       <h2>In a crisis?</h2>
-      <p>If you or someone near you is in immediate danger or considering self-harm, call or text <a href="tel:988">988</a>, or call 911.</p>
+      <p>
+        If you or someone near you is in immediate danger or considering self-harm, call or text <a href="tel:988">988</a>,
+        or call <a href="tel:911">911</a>. H.O.P.E.S.S. is not an emergency service.
+      </p>
     </article>
   </section>
+
+  <section class="page-shell map-panel" aria-label="Map and directions">
+    <div>
+      <p class="eyebrow">Location</p>
+      <h2>Find the Indianola facility.</h2>
+      <p>{streetLine}<br />{cityLine}</p>
+      <p class="social-links">
+        <a href={social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href={social.facebook} target="_blank" rel="noopener noreferrer">Facebook<span class="sr-only"> (opens in a new tab)</span></a>
+      </p>
+    </div>
+    <MapEmbed />
+  </section>
+
+  <div class="form-band" id="callback">
+    <CallbackForm
+      heading="Request a callback"
+      intro="Tell us how to reach you. Do not include health information. Intake will call you back."
+    />
+  </div>
 </BaseLayout>
