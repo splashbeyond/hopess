@@ -1,0 +1,36 @@
+---
+import ContentPage from "@/layouts/ContentPage.astro";
+---
+
+<ContentPage
+  title="Nondiscrimination | H.O.P.E.S.S."
+  description="H.O.P.E.S.S. serves adults 18 and older across races, religions, nationalities, sexual identities, and gender identities."
+  eyebrow="Nondiscrimination"
+  heading="Care is open to the adults we are able to treat."
+  intro="This page restates how H.O.P.E.S.S. describes who it serves. It is not a separate clinical promise, and admission still depends on the published criteria and clinical fit."
+  showForm={false}
+  secondaryCta={{ href: "/who-we-treat/", label: "Who we treat" }}
+  sections={[
+    {
+      title: "Who is welcome to ask about care",
+      body: "H.O.P.E.S.S. treats adults ages 18 and older across races, religions, nationalities, sexual identities, and gender identities. The program identifies as an LGBTQ ally and references Safe Zone training. You do not have to change who you are to ask about treatment."
+    },
+    {
+      title: "Gender identity",
+      body: "People of every gender identity are welcome to ask about care, including people who identify as agender, androgyne, bigender, cisgender, gender expansive, genderfluid, nonbinary, omnigender, polygender, pangender, transgender, Two Spirit, and many more."
+    },
+    {
+      title: "Admission still has clinical criteria",
+      body: "Admission depends on clinical fit, availability, and the published admission criteria. Those criteria include an active substance use or mental health disorder that disrupts daily life, and the ability to bathe, dress, and feed yourself. Physical disability needs are considered case by case."
+    },
+    {
+      title: "Questions",
+      body: "Call (480) 660-5775 if you want to talk through whether H.O.P.E.S.S. can meet a person’s needs, or if you had trouble using this website.",
+      links: [
+        { href: "/who-we-treat/", label: "Who we treat" },
+        { href: "/admission-criteria/", label: "Admission criteria" },
+        { href: "/accessibility/", label: "Accessibility" }
+      ]
+    }
+  ]}
+/>

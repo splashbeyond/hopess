@@ -1,13 +1,54 @@
 ---
-import ContentPage from "@/layouts/ContentPage.astro";
-import { programs } from "@/data/site";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CallbackForm from "@/components/CallbackForm.astro";
+import { phone, phoneHref, programs } from "@/data/site";
 ---
 
-<ContentPage
+<BaseLayout
   title="Treatment Programs in Phoenix | H.O.P.E.S.S."
-  description="Explore residential treatment, IOP, therapy, and upcoming ketamine-assisted therapy programs at H.O.P.E.S.S."
-  eyebrow="Treatment programs"
-  heading="Residential, IOP, and therapy services in one recovery pathway."
-  intro="H.O.P.E.S.S. serves adults with substance use concerns, including General Mental Health (GMH) and Serious Mental Illness (SMI) populations. Intake helps review individual needs and the appropriate level of care."
-  sections={programs.map((program) => ({ title: program.title, body: program.summary }))}
-/>
+  description="Explore residential treatment, IOP, therapy, and upcoming ketamine-assisted therapy programs at H.O.P.E.S.S. in Phoenix."
+>
+  <section class="page-hero">
+    <div>
+      <p class="eyebrow">Treatment programs</p>
+      <h1>Residential, IOP, and therapy services in one recovery pathway.</h1>
+      <p>
+        H.O.P.E.S.S. serves adults with substance use concerns, including General Mental Health (GMH) and Serious Mental
+        Illness (SMI) populations. Intake helps review individual needs and the appropriate level of care.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href={phoneHref}>Call {phone}</a>
+        <a class="button secondary" href="/insurance/">Insurance information</a>
+      </div>
+    </div>
+    <figure class="page-hero-media">
+      <img
+        src="/hero-counseling.jpg"
+        alt="A counselor taking notes while talking with another person"
+        width="1800"
+        height="1013"
+      />
+    </figure>
+  </section>
+
+  <div class="home-wrap">
+    <ul class="program-cards">
+      {
+        programs.map((program) => (
+          <li>
+            <a class="program-card" href={program.href}>
+              {program.badge && <span class="badge">{program.badge}</span>}
+              <h2>{program.title}</h2>
+              <p>{program.summary}</p>
+              <span class="text-link">Learn more</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div class="form-band" id="callback">
+    <CallbackForm />
+  </div>
+</BaseLayout>

@@ -1,32 +1,41 @@
 ---
 import ContentPage from "@/layouts/ContentPage.astro";
 import AcceptedInsurance from "@/components/AcceptedInsurance.astro";
+import { insuranceSummary } from "@/data/site";
 ---
 
 <ContentPage
   title="AHCCCS & Insurance for Addiction Treatment | H.O.P.E.S.S."
-  description="Insurance and AHCCCS information for residential and outpatient addiction treatment at H.O.P.E.S.S. in Phoenix."
+  description="H.O.P.E.S.S. in Phoenix accepts AHCCCS plans only: Mercy Care, Banner University Family Care, and AIHP. Private insurance is not accepted."
   eyebrow="Insurance & AHCCCS"
   heading="Verify coverage before treatment becomes another barrier."
-  intro="H.O.P.E.S.S. intake can review AHCCCS, AIHP, Mercy Care, and Banner University Family Care coverage so cost and coverage do not stop the first conversation."
+  intro={insuranceSummary}
+  formTopic="insurance"
+  formHeading="Ask intake to review coverage"
+  formIntro="Leave a callback number for a coverage question. Do not include member IDs, diagnoses, or other health information in this form. Share plan details by phone."
+  secondaryCta={{ href: "#callback", label: "Request a callback" }}
   sections={[
     {
+      title: "AHCCCS plans only",
+      body: "H.O.P.E.S.S. accepts three AHCCCS (Arizona Medicaid) plans: Mercy Care, Banner University Family Care, and American Indian Health Program (AIHP). H.O.P.E.S.S. does not accept private insurance."
+    },
+    {
       title: "Coverage review",
-      body: "Call intake to review your plan information and the level of care you are considering. Coverage can vary by plan, benefits, authorization, and clinical fit."
+      body: "Call intake to review plan information and the level of care being considered. Coverage can vary by plan, benefits, authorization, and clinical fit."
     },
     {
       title: "Residential and IOP coverage",
       body: "The team can discuss residential treatment, IOP, individual therapy, group therapy, and grief or trauma support while helping you understand what questions to ask about benefits."
     },
     {
-      title: "Plans we accept",
-      body: "H.O.P.E.S.S. accepts AHCCCS, AIHP, Mercy Care, and Banner University Family Care. Approval of a specific service is confirmed individually and is not guaranteed."
+      title: "What acceptance does not guarantee",
+      body: "Approval of a specific service is confirmed individually and is not guaranteed."
     },
     {
       title: "Fastest path",
-      body: "Call 24/7 for the fastest response. Share personal and clinical details directly with the intake team by phone."
+      body: "Call 24/7 for the fastest response. Share personal and clinical details directly with the intake team by phone. The website form collects only contact information for a callback."
     }
   ]}
 >
-  <AcceptedInsurance />
+  <AcceptedInsurance note="The three plans below are the AHCCCS plans H.O.P.E.S.S. accepts. Private insurance is not accepted." />
 </ContentPage>

@@ -1,0 +1,19 @@
+---
+import { fullAddress, mapUrl } from "@/data/site";
+---
+
+<figure class="map-embed">
+  <a href={mapUrl} target="_blank" rel="noopener noreferrer">
+    <img
+      src="/location-map.png"
+      alt={`Map showing ${fullAddress}, on East Indianola Avenue near Central Avenue in Phoenix`}
+      width="696"
+      height="480"
+    />
+    <span class="sr-only"> (opens in a new tab)</span>
+  </a>
+  <figcaption>
+    Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors.
+    <a href={mapUrl} target="_blank" rel="noopener noreferrer">Get directions<span class="sr-only"> (opens in a new tab)</span></a>
+  </figcaption>
+</figure>

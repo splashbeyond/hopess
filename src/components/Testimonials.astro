@@ -1,5 +1,5 @@
 ---
-// Quotes are excerpts from graduate testimonial videos on myhopess.com, shared without names.
+// Quotes are excerpts from graduate testimonial videos previously published by H.O.P.E.S.S., shared without names.
 const testimonials = [
   "H.O.P.E.S.S. gave me my life back. From being homeless to having nothing but the shirt on my back, I still can't believe the change. There's nothing but support, from the therapy to the groups to the meetings. It all works, especially if you put in the effort.",
   "H.O.P.E.S.S. really provided a structure for me over a period of time that I hadn't received anywhere else.",
@@ -10,25 +10,24 @@ const testimonials = [
 ];
 ---
 
-<section class="testimonials recovery-wrap" id="stories" aria-labelledby="testimonials-heading">
+<section class="testimonials" id="stories" aria-labelledby="testimonials-heading">
   <div class="testimonials-heading">
-    <p class="kicker">Stories of recovery</p>
-    <h2 id="testimonials-heading">In their <em>own words.</em></h2>
+    <p class="eyebrow">Stories of recovery</p>
+    <h2 id="testimonials-heading">In their own words.</h2>
     <p>Graduates of H.O.P.E.S.S. share what recovery has meant to them. Experiences vary, and results are not guaranteed.</p>
   </div>
   <ul class="testimonial-grid">
-    {testimonials.map((quote) => (
-      <li class="testimonial-card">
-        <figure>
-          <div class="testimonial-stars" role="img" aria-label="5 out of 5 stars">
-            {[0, 1, 2, 3, 4].map(() => (
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 2.5l2.94 5.96 6.58.96-4.76 4.64 1.12 6.55L12 17.52l-5.88 3.09 1.12-6.55L2.48 9.42l6.58-.96L12 2.5z" /></svg>
-            ))}
-          </div>
-          <blockquote><p>{quote}</p></blockquote>
-          <figcaption>Anonymous</figcaption>
-        </figure>
-      </li>
-    ))}
+    {
+      testimonials.map((quote) => (
+        <li>
+          <figure class="testimonial-card">
+            <blockquote>
+              <p>{quote}</p>
+            </blockquote>
+            <figcaption>H.O.P.E.S.S. graduate</figcaption>
+          </figure>
+        </li>
+      ))
+    }
   </ul>
 </section>

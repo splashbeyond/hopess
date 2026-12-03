@@ -1,0 +1,24 @@
+---
+import { acceptedPlans, ahcccsMark } from "@/data/site";
+---
+
+<div class="plan-board">
+  <div class="plan-intro">
+    <img src={ahcccsMark.src} alt={ahcccsMark.alt} width="420" height="180" loading="lazy" />
+    <div>
+      <h3>AHCCCS plans only</h3>
+      <p>Arizona Medicaid. H.O.P.E.S.S. accepts the three plans below and does not accept private insurance.</p>
+    </div>
+  </div>
+  <ul class="plan-list">
+    {
+      acceptedPlans.map((plan) => (
+        <li class="plan-card">
+          <img src={plan.src} alt="" width="240" height="96" loading="lazy" />
+          <h3>{plan.name}</h3>
+          <p>{plan.detail}</p>
+        </li>
+      ))
+    }
+  </ul>
+</div>
